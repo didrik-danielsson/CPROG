@@ -18,7 +18,10 @@
 // import std;*/
 
 #include "GameEngine.h"
+#include "Component.h"
+#include <memory>
 
+using namespace std;
 using namespace general;
 
 int main(int argc, char* argv[]) {
@@ -32,12 +35,19 @@ int main(int argc, char* argv[]) {
 	std::cout << std::format("{}-format\n",s1);// C++20
 	std::println("{}-{}!", s1, "println" );    // C++23
 	std::print("{}-{}!\n", s1, "print" );      // C++23
-	*/
+
 	SDL_Surface* surf = TTF_RenderText_Solid(eng.getFont(), "Hoppsan", 0, {255,255,255, 255});
 	SDL_Texture* tex = SDL_CreateTextureFromSurface(eng.getRen(), surf);
 	SDL_DestroySurface(surf);
 	SDL_RenderTexture(eng.getRen(), tex, NULL, NULL);
 	SDL_RenderPresent(eng.getRen());
 	SDL_Delay(10000);
-	return 0;
+*/
+
+
+	CompPtr c1 = make_shared<Component>(100,100,200,75);
+	CompPtr c2 = make_shared<Component>(400,100,200,75);
+	eng.add(c1);
+	eng.add(c2);
+	eng.run();
 }

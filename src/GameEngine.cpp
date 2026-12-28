@@ -35,14 +35,36 @@ namespace general{
                     case SDL_EVENT_QUIT:
                     running = false;
                     break;
+                    case SDL_EVENT_MOUSE_BUTTON_DOWN:
+                    for (CompPtr comp : comps) {
+                        comp->onMouseDown(event);
+                    
+                    }
+                    break;
+                    case SDL_EVENT_MOUSE_BUTTON_UP:
+                        for (CompPtr comp : comps) {
+                            comp->onMouseUp(event);
+                        }
+                    break;
+                    case SDL_EVENT_KEY_DOWN:
+                        for (CompPtr comp : comps) {
+                            comp->onKeyDown(event);
+                        }
+                    break;
+                    case SDL_EVENT_KEY_UP:
+                        for (CompPtr comp : comps) {
+                            comp->onKeyUp(event);
+                        }
+                    break;
                 } // switch
             } // while event
             SDL_SetRenderDrawColor(ren, 255,255,255,255);
             SDL_RenderClear(ren);
             for (CompPtr comp : comps) {
                 comp->draw(); 
-            SDL_RenderPresent(ren);  
+            
             }
+            SDL_RenderPresent(ren); 
         } //while running
     }
 

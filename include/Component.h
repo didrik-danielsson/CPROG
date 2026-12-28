@@ -15,11 +15,15 @@ class Component {
     //Abstrakt metod som överskuggas av subklasser
     virtual void draw() const = 0;
     const SDL_FRect& getRect() const { return rect;};
-    
-    protected:
-    Component(float x, float y, float z, float h);
+    virtual void onMouseDown(const SDL_Event& e){}
+    virtual void onMouseUp(const SDL_Event& e){}
+    virtual void onKeyDown(const SDL_Event& e){}
+    virtual void onKeyUp(const SDL_Event& e){}
 
-    private:
+    protected:
+    Component(float x, float y, float w, float h);
+
+    private:    
     SDL_FRect rect;
 };
     typedef std::shared_ptr<Component> CompPtr;

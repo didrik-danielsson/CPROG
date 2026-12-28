@@ -4,8 +4,7 @@
 */ 
 
 /*//alt1. Inkludera DE headerfiler i standardbiblioteket som används!
-#include <string> //std::string
-#include <iostream> //std::cout, std::endl
+
 #include <cstdio> //std::printf, C-aktig formaterad utskrift
 #include <format> //std::format, C++20 bortkommentera temporärt om Fel
 #include <print>  //std::print, std::printl, C++23 bortkommentera temporärt om Fel
@@ -21,9 +20,17 @@
 #include "Component.h"
 #include "Label.h"
 #include <memory>
+#include "Button.h"
+#include <string> //std::string
+#include <iostream> //std::cout, std::endl
 
 using namespace std;
 using namespace general;
+
+void funk(string txt){
+	cout << txt << endl;
+};
+
 
 int main(int argc, char* argv[]) {
 	/*std::string s1 {"Hejsan"}; //alt. s1="Hejsan", s1={"Hejsan"}
@@ -45,12 +52,13 @@ int main(int argc, char* argv[]) {
 	SDL_Delay(10000);
 */
 
-
-	CompPtr c1 = Label::make(100,100,200,75, "Start");
-	CompPtr c2 = Label::make(400,100,200,75, "Settings");
-	CompPtr c3 = Label::make(100,100,200,75, "Quit");
+	CompPtr c0 = Label::make(135,25,400,75, "Welcome to the game!");
+	CompPtr c1 = Button::make(220,150,200,75, "Start", funk);
+	CompPtr c2 = Button::make(220,250,200,75, "Settings", funk);
+	CompPtr c3 = Button::make(220,350,200,75, "Quit", funk);
 	eng.add(c1);
 	eng.add(c2);
 	eng.add(c3);
+	eng.add(c0);
 	eng.run();
 }

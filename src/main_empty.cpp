@@ -19,6 +19,7 @@
 
 #include "GameEngine.h"
 #include "Component.h"
+#include "Label.h"
 #include <memory>
 
 using namespace std;
@@ -45,9 +46,11 @@ int main(int argc, char* argv[]) {
 */
 
 
-	CompPtr c1 = make_shared<Component>(100,100,200,75);
-	CompPtr c2 = make_shared<Component>(400,100,200,75);
+	CompPtr c1 = Label::make(100,100,200,75, "Start");
+	CompPtr c2 = Label::make(400,100,200,75, "Settings");
+	CompPtr c3 = Label::make(100,100,200,75, "Quit");
 	eng.add(c1);
 	eng.add(c2);
+	eng.add(c3);
 	eng.run();
 }

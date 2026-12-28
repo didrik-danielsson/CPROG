@@ -1,0 +1,8 @@
+# Kompilerade filer
+build/debug/*
+!build/debug/.gitkeep
+*.exe
+*.o
+
+# Fonts
+resources/fonts/*

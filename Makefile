@@ -50,7 +50,7 @@ LIBRARY_PATHS = -Llib -LC:/msys64/ucrt64/lib
 #LINKER_FLAGS = 
 
 # Windows default LINKER_FLAGS to enable std::print (C++23)
-LINKER_FLAGS = -lstdc++exp
+LINKER_FLAGS = -lstdc++exp -lSDL3 -lSDL3_image
 
 # Mac LINKER_FLAGS, Om SDL3 används! 
 #LINKER_FLAGS = -lSDL3 -lSDL3_image -lSDL3_ttf

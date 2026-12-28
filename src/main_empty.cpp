@@ -3,7 +3,7 @@
   skriver ut innehållet i strängen 's1' på 'consol out'
 */ 
 
-//alt1. Inkludera DE headerfiler i standardbiblioteket som används!
+/*//alt1. Inkludera DE headerfiler i standardbiblioteket som används!
 #include <string> //std::string
 #include <iostream> //std::cout, std::endl
 #include <cstdio> //std::printf, C-aktig formaterad utskrift
@@ -15,10 +15,12 @@
 //#include <bits/stdc++.h>
 
 //alt3. Importera hela modulen std, används inte på kursen 
-// import std;
+// import std;*/
+
+#include "GameEngine.h"
 
 int main(int argc, char* argv[]) {
-	std::string s1 {"Hejsan"}; //alt. s1="Hejsan", s1={"Hejsan"}
+	/*std::string s1 {"Hejsan"}; //alt. s1="Hejsan", s1={"Hejsan"}
 	std::cout << s1 << std::endl; 
 
 	//C-aktig formaterad utskrift 
@@ -28,7 +30,7 @@ int main(int argc, char* argv[]) {
 	std::cout << std::format("{}-format\n",s1);// C++20
 	std::println("{}-{}!", s1, "println" );    // C++23
 	std::print("{}-{}!\n", s1, "print" );      // C++23
-
-	
+	*/
+	SDL_Delay(10000);
 	return 0;
 }
